@@ -1,4 +1,4 @@
-package Day3;
+package day3;
 
 import java.io.IOException;
 import java.nio.file.Files;
