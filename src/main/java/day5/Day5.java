@@ -5,13 +5,16 @@ import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Day5 {
 
-    public static List<BigInteger> calculateNumbers() {
+    public static Set<BigInteger> calculateNumbers() {
         List<String> operations = readFileInput();
-        List<BigInteger> result = new ArrayList<>();
+        Set<BigInteger> result = new HashSet<>(){
+        };
         BigInteger currentNum = BigInteger.ZERO;
 
 
