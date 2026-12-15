@@ -13,57 +13,58 @@ public class Day5 {
 
     public static Set<BigInteger> calculateNumbers() {
         List<String> operations = readFileInput();
-        Set<BigInteger> result = new HashSet<>(){
-        };
-        BigInteger currentNum = BigInteger.ZERO;
+        Set<BigInteger> result = new HashSet<>();
+        BigInteger initialNum = BigInteger.ZERO;
+        int n = operations.size();
 
 
-        for (int j = 0; j < operations.size(); j++) {
-            for (int k = j + 1; k < operations.size(); k++) {
-                for (int l = k + 1; l < operations.size(); l++) {
-                    currentNum = doOperation(currentNum, operations.get(j));
-                    currentNum = doOperation(currentNum, operations.get(k));
-                    currentNum = doOperation(currentNum, operations.get(l));
-                    result.add(currentNum);
+        for (int i = 0; i < n - 2; i++) {
+            for (int j = i + 1; j < n - 1; j++) {
+                for (int k = j + 1; k < n; k++) {
+                    BigInteger tempnum = initialNum;
+                    tempnum = doOperation(tempnum, operations.get(i));
+                    tempnum = doOperation(tempnum, operations.get(k));
+                    tempnum = doOperation(tempnum, operations.get(j));
+                    result.add(tempnum);
                 }
             }
         }
         return result;
     }
 
-    public static BigInteger doOperation(BigInteger curentNumber, String operation) {
+    public static BigInteger doOperation(BigInteger currentNumber, String operation) {
 
         if (operation.indexOf("*") != -1) {
-            return curentNumber.multiply(BigInteger.valueOf(operation.charAt(2)));
+            return currentNumber.multiply(BigInteger.valueOf(operation.charAt(2)));
 
         } else if (operation.indexOf("/") != -1) {
-            return curentNumber.divide(BigInteger.valueOf(operation.charAt(2)));
+            return currentNumber.divide(BigInteger.valueOf(operation.charAt(2)));
 
         } else if (operation.indexOf("->") != -1) {
-            String currentNumString = curentNumber.toString();
+            String currentNumString = currentNumber.toString();
             currentNumString = currentNumString.replaceAll(String.valueOf(operation.charAt(1)), String.valueOf(operation.charAt(4)));
             return new BigInteger(currentNumString);
 
         } else if (operation.indexOf("oct") != -1) {
-            String octalString = curentNumber.toString(8);
+            String octalString = currentNumber.toString(8);
             return new BigInteger(octalString);
 
         } else if (operation.indexOf("bksp") != -1) {
-            String bkspString = curentNumber.toString(2);
+            String bkspString = currentNumber.toString(2);
             if (bkspString.length() == 1) {
                 return BigInteger.ZERO;
             }
             return new BigInteger(bkspString.substring(0, bkspString.length() - 1), 2);
 
         } else {
-            String currentNumString = curentNumber.toString();
+            String currentNumString = currentNumber.toString();
             currentNumString = currentNumString + operation.charAt(1);
             return new BigInteger(currentNumString);
         }
     }
 
     private static List<String> readFileInput() {
-        String input = null;
+        String input;
         try {
             input = Files.readString(Path.of("src/main/resources/Day5Input.txt")).trim();
         } catch (IOException e) {
